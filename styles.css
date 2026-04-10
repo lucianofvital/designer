@@ -1,0 +1,1076 @@
+/* VARIÁVEIS CSS - Para mudarmos as cores em 1 segundo depois */
+/* --- SISTEMA DE TEMAS --- */
+/* Tema Escuro (Padrão) */
+:root {
+    --bg-primary: #121212;   /* Fundo principal */
+    --bg-secondary: #1e1e1e; /* Fundo intercalado */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent-color: #00e5ff; /* Um ciano moderno para destaque */
+    --btn-primary: #007bff;
+    --particle-invert: 0; /* Partículas brancas */
+    /* ... suas variáveis existentes ... */
+    --header-bg: rgba(18, 18, 18, 0.8);
+    --header-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Tema Claro */
+[data-theme="light"] {
+    --bg-primary: #f8fafc;   /* Fundo principal claro */
+    --bg-secondary: #e2e8f0; /* Fundo intercalado claro */
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent-color: #2563eb; /* Azul forte para destaque no claro */
+    --btn-primary: #2563eb;
+    --particle-invert: 1; /* Inverte as partículas para ficarem pretas */
+    /* ... suas variáveis existentes ... */
+    --header-bg: rgba(248, 250, 252, 0.8); /* Fundo claro semi-transparente */
+    --header-border: rgba(0, 0, 0, 0.1);
+}
+
+/* Atualize o Tema Escuro (:root) adicionando as cores do Zap */
+:root {
+    /* ... suas cores antigas ... */
+    --zap-bg: #0b141a; /* Fundo do chat escuro */
+    --zap-header: #202c33;
+    --zap-bubble: #005c4b; /* Bolha verde escura */
+    --zap-text: #e9edef;
+    --zap-time: #8696a0;
+    --zap-check: #53bdeb; /* Check azul */
+}
+
+/* Atualize o Tema Claro ([data-theme="light"]) adicionando as cores do Zap */
+[data-theme="light"] {
+    /* ... suas cores antigas ... */
+    --zap-bg: #efeae2; /* Fundo do chat claro (padrão WhatsApp) */
+    --zap-header: #f0f2f5;
+    --zap-bubble: #d9fdd3; /* Bolha verde clara */
+    --zap-text: #111b21;
+    --zap-time: #667781;
+    --zap-check: #53bdeb;
+}
+
+/* Aplicando as variáveis na base */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Classes de seções dinâmicas */
+.theme-section-primary {
+    background-color: var(--bg-primary);
+    padding: 120px 5%;
+}
+
+.theme-section-secondary {
+    background-color: var(--bg-secondary);
+    padding: 120px 5%;
+}
+
+/* --- DESTAQUE NO TEXTO --- */
+.text-highlight {
+    background: linear-gradient(45deg, var(--btn-primary), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+/* --- ANIMAÇÕES (Fade In Up) --- */
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- BOTÃO FLUTUANTE DE TEMA (ATUALIZADO) --- */
+.theme-toggle-btn {
+    position: fixed;
+    top: 100px; /* Parte superior, logo abaixo do cabeçalho */
+    right: 30px; /* Canto direito */
+    bottom: auto; /* Remove a regra antiga que prendia embaixo */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--text-main);
+    color: var(--bg-primary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 9999;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Esconde o botão em telas muito pequenas (celulares) se atrapalhar a leitura, 
+   ou você pode ajustar o tamanho dele aqui */
+@media (max-width: 768px) {
+    .theme-toggle-btn {
+        top: 80px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+    }
+}
+/* Truque mágico para as partículas mudarem de cor sozinhas */
+#particles-js canvas {
+    filter: invert(var(--particle-invert));
+    transition: filter 0.4s ease;
+}
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth; /* Faz a rolagem do menu ser suave */
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* CLASSES DE SEÇÕES (A mágica do Dark/Light mode) */
+.dark-section {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 100px 5%;
+}
+
+.light-section {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding: 100px 5%;
+}
+
+/* --- ESTILOS BÁSICOS DE BOTÃO (CORRIGIDOS PARA DARK/LIGHT) --- */
+.btn {
+    padding: 12px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* Botão Principal (Azul em ambos os modos, mas muda o tom) */
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: #ffffff !important; /* Sempre branco para ler bem em cima do azul */
+    border: 2px solid var(--btn-primary);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Botão Contorno (Muda de branco para preto conforme o fundo) */
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main); 
+    border: 2px solid var(--text-main);
+}
+
+.btn-outline:hover {
+    background-color: var(--text-main);
+    color: var(--bg-primary); /* Inverte a cor da letra no hover */
+    transform: translateY(-2px);
+}
+/* --- NOVAS VARIÁVEIS E AJUSTES BASE --- */
+:root {
+    ... /* mantenha as anteriores */
+    --pading-section: 120px 5%; /* Aumentei o padding para dar respiro */
+    --transition-fast: 0.3s ease;
+}
+
+/* Utilitários */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.text-center { text-align: center; }
+
+/* --- HEADER / NAVIGATION --- */
+.sticky-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000; /* Garante que fica acima de tudo */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    transition: var(--transition-fast);
+}
+
+.logo img {
+    max-height: 50px; /* Ajuste conforme sua logo */
+    width: auto;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light); /* Letras brancas por padrão */
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Efeito Glassmorphism (Vidro Fosco) para o Menu */
+/* --- HEADER / NAVIGATION CORRIGIDO --- */
+.glass-header {
+    background: var(--header-bg); /* Agora muda com o tema! */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--header-border);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main); /* Antes estava var(--text-light) fixo. Agora muda! */
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+/* --- MENU MOBILE (HAMBURGUER) --- */
+.mobile-menu-btn {
+    display: none; /* Escondido no Desktop */
+    background: none;
+    border: none;
+    color: var(--text-main); /* Cor muda com o tema */
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block; /* Mostra o botão no celular */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-primary);
+        flex-direction: column; /* Coloca os links um embaixo do outro */
+        padding: 20px 0;
+        gap: 20px;
+        border-bottom: 1px solid var(--header-border);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        
+        /* Animação para esconder/mostrar */
+        transform: translateY(-150%); 
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: -1;
+    }
+
+    /* Classe que o JS vai adicionar para abrir o menu */
+    .nav-links.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* --- SEÇÃO HERO --- */
+.full-height {
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Necessário para posicionar o canvas dentro */
+}
+
+/* Estilo do Canvas de Fundo */
+#hero-plexus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fica atrás do conteúdo */
+}
+
+/* Conteúdo da Hero (Texto e Botões) */
+.hero-content {
+    position: relative;
+    z-index: 10; /* Fica à frente do canvas */
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem; /* Fonte grande e impactante */
+    line-height: 1.2;
+    margin-bottom: 40px;
+    font-weight: 800;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Botões maiores para a Hero */
+.btn-lg {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+.btn-sm {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+/* Container das Partículas */
+#particles-js {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fica atrás do conteúdo */
+    background-color: var(--bg-dark); /* Garante o fundo escuro */
+}
+
+/* --- SEÇÃO SOBRE & TEXTOS --- */
+.sobre-header {
+    margin-bottom: 60px;
+    max-width: 800px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.sobre-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* --- CARROSSÉIS DE PORTFÓLIO (MARQUEE) --- */
+.portfolio-carousel {
+    margin-bottom: 50px;
+}
+
+.carousel-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    opacity: 0.9;
+}
+
+/* Container que esconde o que passa das bordas */
+.marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* Sombras laterais para dar efeito de Fade (opcional, mas fica premium) */
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+/* A "trilha" que se move */
+.marquee-track {
+    display: flex;
+    width: max-content; /* Deixa a largura esticar o quanto precisar */
+    animation: scroll-left 35s linear infinite;
+}
+
+/* Inverte a direção para o segundo carrossel */
+.marquee-track.reverse {
+    animation: scroll-right 35s linear infinite;
+}
+
+/* Pausa a animação quando o mouse passa por cima */
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* Itens individuais */
+.marquee-item {
+    padding: 0 15px; /* Espaço entre as imagens */
+}
+
+/* Espaço reservado para os Mockups (Proporção 16:9) */
+.mockup-placeholder {
+    width: 400px; /* Tamanho base para Desktop */
+    aspect-ratio: 16 / 9; /* Força a proporção HD */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-primary);
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Cores de fundo temporárias baseadas no tema */
+.social-bg { background-color: var(--text-muted); opacity: 0.3; border: 2px dashed var(--text-main); }
+.web-bg { background-color: var(--accent-color); opacity: 0.3; border: 2px dashed var(--btn-primary); }
+
+/* Efeito de Hover nas imagens */
+.mockup-placeholder:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    opacity: 0.8;
+}
+
+/* --- ANIMAÇÕES CHAVE DO CARROSSEL --- */
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Move exatamente a metade (bloco original) */
+}
+
+@keyframes scroll-right {
+    0% { transform: translateX(-50%); } /* Começa da metade */
+    100% { transform: translateX(0); }
+}
+
+/* --- RESPONSIVIDADE (MOBILE) --- */
+@media (max-width: 768px) {
+    .mockup-placeholder {
+        width: 280px; /* Diminui o tamanho das imagens no celular */
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
+
+/* --- SEÇÃO BENEFÍCIOS & ESTATÍSTICAS --- */
+.mb-4 { margin-bottom: 2rem; }
+
+/* Efeito Glassmorphism genérico e reutilizável */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .glass-panel {
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stats-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px 0 60px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: center;
+    min-width: 200px;
+    transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-10px);
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    margin-bottom: 5px;
+}
+
+/* Grid de Benefícios */
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.beneficio-item {
+    text-align: center;
+}
+
+.beneficio-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+/* --- CARROSSEL MANUAL (SCROLL SNAP) --- */
+.manual-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 20px 10px 40px 10px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /* Esconde a barra de rolagem mas mantém a função */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.manual-carousel::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Dica visual para rolar */
+.scroll-hint {
+    color: var(--text-muted);
+    margin-top: -20px;
+    opacity: 0.7;
+}
+
+/* --- CARDS ESTILO WHATSAPP --- */
+.zap-card {
+    min-width: 350px; /* Largura fixa para manter o formato de celular */
+    max-width: 350px;
+    background-color: var(--zap-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    scroll-snap-align: center; /* Centraliza o card ao rolar */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+    border: 1px solid rgba(134, 150, 160, 0.15);
+}
+
+/* Fundo padrão do WhatsApp com as "doodles" (opcional, mas dá o toque final) */
+.zap-body {
+    padding: 20px;
+    min-height: 180px;
+    background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+    background-size: cover;
+    background-blend-mode: overlay;
+}
+
+[data-theme="light"] .zap-body {
+    opacity: 0.9;
+}
+
+.zap-header {
+    background-color: var(--zap-header);
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.zap-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.zap-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.zap-info strong {
+    color: var(--zap-text);
+    font-size: 1rem;
+}
+
+.zap-info span {
+    color: var(--zap-time);
+    font-size: 0.8rem;
+}
+
+.zap-bubble {
+    background-color: var(--zap-bubble);
+    color: var(--zap-text);
+    padding: 10px 15px;
+    border-radius: 0 12px 12px 12px; /* Formato de balão de fala */
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    display: inline-block;
+    max-width: 90%;
+}
+
+.zap-time {
+    display: block;
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--zap-time);
+    margin-top: 5px;
+}
+
+.zap-check {
+    color: var(--zap-check);
+    margin-left: 5px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .zap-card { min-width: 300px; }
+}
+
+/* --- SEÇÃO DE SERVIÇOS (CARDS MODERNOS) --- */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    padding: 20px 0;
+}
+
+.service-card {
+    background-color: var(--bg-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-theme="light"] .service-card {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Identidade Visual Individual de Cada Card */
+.card-social { --card-accent: #ff007f; --card-accent-grad: linear-gradient(45deg, #ff007f, #ff7e5f); }
+.card-web { --card-accent: #00e5ff; --card-accent-grad: linear-gradient(45deg, #007bff, #00e5ff); }
+.card-print { --card-accent: #888888; }
+
+/* Linha colorida no topo do card para diferenciá-los */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--card-accent-grad);
+    z-index: 10;
+}
+
+.card-image-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .card-image-wrapper img {
+    transform: scale(1.08); /* Dá um zoom sutil na foto ao passar o mouse */
+}
+
+/* Etiquetas Promocionais */
+.promo-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--card-accent-grad);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.card-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.card-content p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1; /* Empurra o preço e botão para o final do card */
+}
+
+/* Bloco de Preço com Gatilho Mental */
+.price-block {
+    background-color: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--card-accent);
+}
+
+.price-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.price-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--text-main);
+}
+
+.price-unit {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--text-muted);
+}
+
+/* Botões do Card */
+.btn-card {
+    text-align: center;
+    display: block;
+    width: 100%;
+    background: var(--card-accent-grad);
+    border: none;
+}
+
+.btn-card:hover {
+    opacity: 0.9;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* --- ESTADOS DO CARD DESATIVADO (IMPRESSOS) --- */
+.disabled-card {
+    opacity: 0.7;
+    filter: grayscale(80%); /* Deixa quase preto e branco */
+}
+
+.disabled-card:hover {
+    transform: none; /* Tira a animação de subir */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.disabled-card .card-image-wrapper img {
+    transition: none;
+}
+
+.disabled-card:hover .card-image-wrapper img {
+    transform: none; /* Tira o zoom */
+}
+
+.badge-disabled {
+    background: #555; /* Fundo cinza para a etiqueta */
+}
+
+.price-value.unavailable {
+    font-size: 1.4rem;
+    color: #888;
+}
+
+.btn-disabled {
+    background: #444;
+    color: #999;
+    cursor: not-allowed;
+}
+
+[data-theme="light"] .btn-disabled {
+    background: #ccc;
+    color: #666;
+}
+
+/* --- SEÇÃO DE GARANTIA (Fundo Colorido Animado) --- */
+.animated-bg-section {
+    position: relative;
+    padding: 120px 5%;
+    overflow: hidden;
+    /* Gradiente animado vibrante no fundo */
+    background: linear-gradient(-45deg, var(--bg-primary), #4a192c, #3a2305, var(--bg-secondary));
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.guarantee-wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* O Card de Garantia em si */
+.guarantee-card {
+    background: rgba(18, 18, 18, 0.6); /* Mais escuro para o texto branco ler bem em cima das cores */
+    border: 1px solid rgba(255, 215, 0, 0.2); /* Borda levemente dourada */
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] .guarantee-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+.guarantee-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    color: #ff8c00; /* Laranja/Dourado */
+    animation: pulseIcon 2s infinite;
+}
+
+@keyframes pulseIcon {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255,140,0,0.5)); }
+    100% { transform: scale(1); }
+}
+
+/* --- FOOTER MODERNO --- */
+.modern-footer {
+    background-color: var(--bg-primary);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 80px;
+}
+
+[data-theme="light"] .modern-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr; /* Coluna da marca é maior */
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-links h4, .footer-contact h4 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Sublinhado moderno nos títulos do Footer */
+.footer-links h4::after, .footer-contact h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 40px;
+    height: 2px;
+    background: var(--card-accent-grad, var(--btn-primary));
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: 0.3s ease;
+    display: inline-block;
+}
+
+/* Efeito de hover nos links do Footer: cor muda e ele dá um passinho pra direita */
+.footer-links ul li a:hover {
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.footer-bottom {
+    background-color: rgba(0,0,0,0.2);
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .footer-bottom {
+    background-color: rgba(0,0,0,0.03);
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.footer-bottom p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+/* --- RESPONSIVIDADE DO FOOTER (CORRIGIDA) --- */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-links h4::after, .footer-contact h4::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    /* O SEGREDO DO ALINHAMENTO AQUI */
+    .footer-brand p {
+        margin: 0 auto; /* Centraliza a caixa de texto da descrição */
+    }
+
+    .footer-contact p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Ajuste para o Footer Bottom não quebrar */
+    .footer-bottom .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .guarantee-card {
+        padding: 30px 20px;
+    }
+}
+
+/* --- BOTÕES FLUTUANTES INFERIORES --- */
+.btn-float {
+    position: fixed;
+    bottom: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 9998;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+/* WhatsApp (Canto Direito) */
+.whatsapp-btn {
+    right: 30px;
+    background-color: #25D366; /* Verde oficial do WhatsApp */
+    color: white;
+    text-decoration: none;
+    animation: pulse-green 2s infinite;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+    background-color: #128C7E;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* Voltar ao Topo (Canto Esquerdo) */
+.back-top-btn {
+    left: 30px;
+    background-color: var(--bg-secondary);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0; /* Começa invisível */
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+[data-theme="light"] .back-top-btn {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Classe ativada pelo JavaScript quando ocorre a rolagem */
+.back-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top-btn:hover {
+    background-color: var(--btn-primary);
+    color: white;
+    transform: translateY(-5px); /* Dá um pulinho para cima no hover */
+}
+
+/* Responsividade (Para não ocupar muito espaço no celular) */
+@media (max-width: 768px) {
+    .btn-float {
+        bottom: 20px;
+        width: 50px;
+        height: 50px;
+    }
+    .whatsapp-btn { right: 20px; }
+    .back-top-btn { left: 20px; }
+}
