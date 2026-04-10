@@ -427,32 +427,43 @@ body {
     padding: 0 15px; /* Espaço entre as imagens */
 }
 
-/* Espaço reservado para os Mockups (Proporção 16:9) */
-.mockup-placeholder {
-    width: 400px; /* Tamanho base para Desktop */
-    aspect-ratio: 16 / 9; /* Força a proporção HD */
-    border-radius: 12px;
+/* --- ESTILOS DAS IMAGENS REAIS DO CARROSSEL (CORRIGIDO) --- */
+
+/* Ajusta o espaçamento entre as imagens */
+.marquee-item {
+    padding: 0 20px; 
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--bg-primary);
-    font-weight: bold;
-    font-size: 1.2rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    align-items: center; /* Centraliza as imagens verticalmente */
+}
+
+.mockup-img {
+    /* O segredo: fixa a altura, deixa a largura livre */
+    height: 350px; 
+    width: auto; 
+    object-fit: contain; /* Garante que 100% da imagem apareça sem cortes */
+    transition: transform 0.3s ease, filter 0.3s ease;
     cursor: pointer;
 }
 
-/* Cores de fundo temporárias baseadas no tema */
-.social-bg { background-color: var(--text-muted); opacity: 0.3; border: 2px dashed var(--text-main); }
-.web-bg { background-color: var(--accent-color); opacity: 0.3; border: 2px dashed var(--btn-primary); }
-
-/* Efeito de Hover nas imagens */
-.mockup-placeholder:hover {
-    transform: scale(1.02);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    opacity: 0.8;
+/* Efeito de destaque para PNG Transparente */
+.mockup-img:hover {
+    transform: scale(1.05); /* Dá um zoom de 5% no celular/notebook */
+    /* drop-shadow acompanha o contorno do PNG, ao contrário do box-shadow */
+    filter: drop-shadow(0px 15px 20px rgba(0,0,0,0.4)); 
 }
 
+/* Responsividade para o Celular */
+@media (max-width: 768px) {
+    .marquee-item {
+        padding: 0 10px; /* Reduz o espaço entre mockups no celular */
+    }
+    
+    .mockup-img {
+        /* Com ~220px de altura, um celular (que é estreito) vai ficar com 
+           largura suficiente para aparecerem uns 2 ou 2 e meio na tela do usuário! */
+        height: 220px; 
+    }
+}
 /* --- ANIMAÇÕES CHAVE DO CARROSSEL --- */
 @keyframes scroll-left {
     0% { transform: translateX(0); }
@@ -676,10 +687,10 @@ body {
     box-shadow: 0 20px 40px rgba(0,0,0,0.2);
 }
 
-/* Identidade Visual Individual de Cada Card */
 .card-social { --card-accent: #ff007f; --card-accent-grad: linear-gradient(45deg, #ff007f, #ff7e5f); }
 .card-web { --card-accent: #00e5ff; --card-accent-grad: linear-gradient(45deg, #007bff, #00e5ff); }
-.card-print { --card-accent: #888888; }
+/* NOVO CARD TRÁFEGO PAGO */
+.card-ads { --card-accent: #8a2be2; --card-accent-grad: linear-gradient(45deg, #8a2be2, #ff00ff); }
 
 /* Linha colorida no topo do card para diferenciá-los */
 .service-card::before {
@@ -782,6 +793,8 @@ body {
     width: 100%;
     background: var(--card-accent-grad);
     border: none;
+    color: #ffffff !important; /* CORREÇÃO AQUI */
+    font-weight: bold;
 }
 
 .btn-card:hover {
@@ -867,6 +880,21 @@ body {
 [data-theme="light"] .guarantee-card {
     background: rgba(255, 255, 255, 0.8);
     border: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+/* --- REFINAMENTOS VISUAIS DA GARANTIA --- */
+.text-stroke-white {
+    color: #ffffff;
+    /* Borda sutil branca (stroke) + Sombra de fundo para destacar do gradiente */
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.text-guarantee {
+    font-size: 1.1rem; 
+    color: #f8f9fa !important; /* Força a cor bem clara mesmo no Light Mode */
+    margin-bottom: 30px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8); /* Cria um fundinho escuro atrás das letras */
 }
 
 .guarantee-icon {
